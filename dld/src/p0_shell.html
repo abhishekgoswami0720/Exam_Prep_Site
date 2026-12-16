@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DLD exam prep</title>
+<meta name="claude:search" content="Exam prep site for Digital Logic Design (BCSG 0153), organised module-wise and chapter-wise from the syllabus, lecture notes and 2025-26 PYQs. Each topic has a simple explanation, definitions, formulas, truth tables, drawable circuit diagrams, solved numericals, common mistakes and linked PYQs. Includes flashcards, quizzes, timed mock papers, a weak-topics tracker and a revision plan that updates as topics are completed.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--panel:light-dark(#f5f6f8,#161a21);--panel2:light-dark(#eceef2,#1d222b);
+--ink:light-dark(#10131a,#e8eaef);--mute:light-dark(#596070,#9ba2ae);--line:light-dark(#dfe2e8,#2a303b);
+--acc:light-dark(#c1121f,#ff7a7a);--acc-bg:light-dark(#fbe9ea,#3a1d21);
+--blu:light-dark(#0b4f8a,#79b6f2);--blu-bg:light-dark(#e6f0f9,#16283b);
+--ok:light-dark(#1b7a45,#5fd394);--ok-bg:light-dark(#e5f4ec,#14301f);
+--warn:light-dark(#8f5b00,#f2b84b);--warn-bg:light-dark(#fbf1dc,#33280f);
+--serif:Literata,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden}
+a{color:var(--blu)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(1.6rem,4vw,2.3rem)}h2{font-size:1.35rem;margin-top:1.6em}h3{font-size:1.08rem;margin-top:1.2em}
+p{margin:.5em 0}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1040px;margin:0 auto;padding:.5rem 1rem 0;display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:600;font-size:1.1rem;text-decoration:none;color:var(--ink)}
+.brand small{font-family:var(--sans);font-weight:400;color:var(--mute);font-size:.8rem;margin-left:.4rem}
+nav.tabs{max-width:1040px;margin:0 auto;display:flex;gap:.15rem;overflow-x:auto;padding:0 .6rem;scrollbar-width:thin}
+nav.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 .7rem;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent;font-size:.95rem;white-space:nowrap}
+nav.tabs a.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+main{max-width:1040px;margin:0 auto;padding:1.2rem 1rem 4rem;min-width:0}
+.muted{color:var(--mute)}.small{font-size:.88rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:0 1rem;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;text-decoration:none;color:var(--ink);font-size:.95rem}
+.btn:hover{background:var(--panel2)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.on{background:var(--blu-bg);border-color:var(--blu);color:var(--blu);font-weight:600}
+.btn.sm{min-height:36px;padding:0 .7rem;font-size:.88rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.card{border:1px solid var(--line);border-radius:10px;padding:1rem;background:var(--bg);min-width:0}
+.card.soft{background:var(--panel);border-color:transparent}
+.stat b{display:block;font-family:var(--serif);font-size:1.9rem;font-weight:600;line-height:1.1}
+.stat span{color:var(--mute);font-size:.88rem}
+.hero{display:grid;gap:1.5rem;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;margin-bottom:1.5rem}
+.hero .art{color:var(--ink)}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.meter{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok)}
+.meter.w i{background:var(--acc)}.meter.m i{background:var(--warn)}
+.pill{display:inline-block;font-size:.75rem;padding:.05rem .5rem;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.pill.done{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.pill.learn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.pill.weak{background:var(--acc-bg);color:var(--acc);border-color:transparent}
+.pill.pyq{background:var(--blu-bg);color:var(--blu);border-color:transparent}
+.mod{margin-top:1.5rem}
+.chap{border:1px solid var(--line);border-radius:10px;margin:.8rem 0;overflow:hidden}
+.chap>summary{cursor:pointer;padding:.8rem 1rem;background:var(--panel);display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;min-height:44px;list-style:none}
+.chap>summary::-webkit-details-marker{display:none}
+.chap>summary::before{content:"▸";color:var(--mute)}.chap[open]>summary::before{content:"▾"}
+.chap>summary b{font-family:var(--serif);font-weight:600;flex:1 1 14rem}
+.trow{display:flex;align-items:center;gap:.6rem;padding:.55rem 1rem;border-top:1px solid var(--line);flex-wrap:wrap;min-height:48px}
+.trow a.tt{flex:1 1 15rem;min-width:0;text-decoration:none;color:var(--ink);font-weight:500}
+.trow a.tt:hover{text-decoration:underline}
+.crumb{font-size:.88rem;color:var(--mute);margin-bottom:.3rem}
+.crumb a{color:var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{min-height:44px;padding:0 .8rem;border:0;background:var(--bg);cursor:pointer;border-right:1px solid var(--line);font-size:.92rem}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.sec{margin-top:2rem}
+.sec>h2{border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.ex p,.ex li{max-width:72ch}
+dl.defs{display:grid;grid-template-columns:minmax(8rem,14rem) 1fr;gap:.4rem 1rem;margin:0}
+dl.defs dt{font-weight:600}dl.defs dd{margin:0}
+@media (max-width:560px){dl.defs{grid-template-columns:1fr}dl.defs dd{margin-bottom:.5rem}}
+ul.fx{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+ul.fx li{font-family:var(--mono);font-size:.93rem;background:var(--panel);padding:.45rem .7rem;border-radius:6px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto;max-width:100%}
+figure{margin:1rem 0;min-width:0}
+figcaption{font-size:.88rem;color:var(--mute);margin-top:.35rem}
+table{border-collapse:collapse;font-size:.92rem;min-width:100%}
+th,td{border:1px solid var(--line);padding:.35rem .6rem;text-align:center;white-space:nowrap}
+th{background:var(--panel);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+.ex table td,.ex table th,.ans table td,.ans table th{white-space:nowrap}
+figure.dgf{border:1px solid var(--line);border-radius:10px;padding:.8rem;background:var(--bg)}
+svg.dg{display:block;width:100%;height:auto;margin:0 auto;color:var(--ink);overflow:visible}
+svg.dg text{font-family:var(--sans)}
+svg.dg .sm{font-size:11px}svg.dg .tiny{font-size:8.5px;fill:var(--mute)}svg.dg .big{font-size:16px;font-weight:600}
+svg.dg .b{font-weight:700}svg.dg text.mute{fill:var(--mute);opacity:.6}
+svg.dg text.acc{fill:var(--acc)}svg.dg .acc:not(text){stroke:var(--acc);stroke-width:2.2}
+svg.dg .blu:not(text){stroke:var(--blu);stroke-width:2.2}
+svg.dg .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
+svg.dg .cell{stroke:var(--mute);stroke-width:1}
+svg.dg .node{fill:var(--bg)}svg.dg .lbl{fill:var(--bg);stroke:none}
+svg.dg .g0{stroke:var(--acc);stroke-width:2.4}svg.dg .g1{stroke:var(--blu);stroke-width:2.4}
+svg.dg .g2{stroke:var(--ok);stroke-width:2.4}svg.dg .g3{stroke:var(--warn);stroke-width:2.4}
+.solved{border:1px solid var(--line);border-radius:10px;margin:.8rem 0;padding:.9rem 1rem}
+.solved .q{font-weight:600}
+.src{display:inline-block;font-weight:400;font-size:.78rem;color:var(--blu);background:var(--blu-bg);border-radius:99px;padding:0 .5rem;margin-left:.3rem}
+.ans{margin-top:.6rem;padding-top:.6rem;border-top:1px dashed var(--line);overflow-x:auto}
+.ans table{margin:.5rem 0}
+ul.mist{padding-left:1.2rem}ul.mist li{margin:.3rem 0}
+.can label{display:flex;gap:.7rem;align-items:center;min-height:44px;padding:.2rem 0;cursor:pointer}
+.can input,.chk{width:22px;height:22px;flex:none;accent-color:var(--ok)}
+.qitem{border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:.7rem 0}
+.qitem .meta{font-size:.82rem;color:var(--mute)}
+.flash{max-width:640px;margin:1rem auto;border:1px solid var(--line);border-radius:14px;padding:1.5rem;min-height:220px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:1rem}
+.flash .front{font-family:var(--serif);font-size:1.35rem}
+.flash .back{font-family:var(--mono);font-size:1.05rem;color:var(--blu);overflow-wrap:anywhere}
+.opts{display:grid;gap:.5rem;margin:.8rem 0}
+.opt{text-align:left;min-height:48px;padding:.5rem .9rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:1rem}
+.opt:hover{background:var(--panel)}
+.opt.right{background:var(--ok-bg);border-color:var(--ok)}.opt.wrong{background:var(--acc-bg);border-color:var(--acc)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.pick{border-color:var(--blu);background:var(--blu-bg)}
+.clock{font-family:var(--mono);font-size:1.6rem;font-weight:600}
+.clock.low{color:var(--acc)}
+.sticky{position:sticky;top:96px;z-index:3;background:var(--bg);padding:.5rem 0;border-bottom:1px solid var(--line)}
+.day{border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:.7rem 0}
+.day.today{border-color:var(--ink);border-width:2px}
+.day h3{margin:0 0 .4rem;font-size:1rem}
+.day ul{list-style:none;padding:0;margin:0}
+.day li{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;min-height:40px}
+.day li a{min-width:0}
+.tag{font-size:.75rem;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 .35rem}
+input[type=date],input[type=search],select{min-height:44px;padding:0 .7rem;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input[type=search]{width:100%;max-width:420px}
+.wtable td,.wtable th{white-space:normal}
+.wtable td:first-child{min-width:12rem}
+.pager{display:flex;justify-content:space-between;gap:.5rem;margin-top:2.5rem;flex-wrap:wrap}
+.note{background:var(--panel);border-radius:8px;padding:.7rem 1rem;font-size:.93rem}
+@media print{header.top,.noprint{display:none}main{padding:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar"><a class="brand" href="#home">DLD exam prep<small>BCSG 0153 · Digital Logic Design</small></a></div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#home">Home</a><a href="#syllabus">Syllabus</a><a href="#plan">Revision plan</a><a href="#flash">Flashcards</a><a href="#quiz">Quiz</a><a href="#timed">Timed practice</a><a href="#weak">Weak topics</a><a href="#formulas">Formula sheet</a>
+  </nav>
+</header>
+<main id="view" tabindex="-1"></main>
+<script>{
