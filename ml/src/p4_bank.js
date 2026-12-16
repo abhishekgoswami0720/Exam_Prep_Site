@@ -1,6 +1,5 @@
 /* ---------- Question bank: two PYQ papers + class-notes questions ---------- */
-const HERO = ['biasvar', 0];
-const EXTRA_FX = () => `<section class="sec"><h2>Confusion matrix layout</h2>${TB(TM.clfmetrics.tb[0])}</section><section class="sec"><h2>Bagging vs boosting</h2>${TB(TM.ensemble.tb[0])}</section>`;
+const EXTRA_FX = () => `<h2 style="margin-top:0">Confusion matrix layout</h2>${TB(TM.clfmetrics.tb[0])}<h2>Bagging vs boosting</h2>${TB(TM.ensemble.tb[0])}`;
 const P26 = 'End-term 2026-27 (BCSC0708)', P24 = 'End-term 2024-25 (BCSE0701)', CN = 'Class notes';
 const QB = [
   { id: 'P1', sec: 'A', m: 3, t: 'mlintro', src: P26 + ' · Q1', q: 'Differentiate the programming approach and the machine learning approach. For a spam filter, identify the data, the model and the error function.' },

@@ -23,11 +23,16 @@ Opening `dld/index.html` by double-clicking also works, but some browsers do not
 
 Each subject's page is built from the numbered parts in its `src/` folder:
 
-- `p0_shell.html` – page head, styles, layout
+- `p0_shell.html` – page head, header and tabs
 - `p1_helpers.js` – diagram drawing helpers
 - `p2_*.js`, `p3_*.js` – topic content, module by module
 - `p4_bank.js` – question bank, flashcards, quiz questions
-- `p5_app.js` – the app (views, progress, plan, timer)
+- `p5_app.js` – subject settings (course code, papers, exam pattern)
+
+The design and the app code are shared by every subject, in `shared/`:
+
+- `shared/style.css` – colours, fonts and layout
+- `shared/app.js` – the views, progress, revision plan and timer
 
 After editing a part, rebuild:
 
